@@ -1,5 +1,9 @@
 # WeChat MP Downloader Skill
 
+[![Compatibility](https://github.com/KKK25843/wechat-mp-downloader-skill/actions/workflows/compatibility.yml/badge.svg)](https://github.com/KKK25843/wechat-mp-downloader-skill/actions/workflows/compatibility.yml)
+[![Release](https://img.shields.io/github/v/release/KKK25843/wechat-mp-downloader-skill)](https://github.com/KKK25843/wechat-mp-downloader-skill/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 一个面向 Codex 的微信公众号文章归档 Skill。它从用户已登录的微信读书公众号阅读器
 导出单个或多个公众号在指定日期范围内的文章清单，支持标题关键词预览和筛选，
 然后将命中文章保存为 Markdown 并本地化正文图片。
@@ -33,6 +37,10 @@ flowchart LR
 - 用户自己的微信读书登录会话。
 
 ## Install
+
+只安装 Skill 时，可从 [Latest Release](https://github.com/KKK25843/wechat-mp-downloader-skill/releases/latest)
+下载 `wechat-mp-downloader-v0.1.0.zip`，解压后把其中的 `wechat-mp-downloader`
+目录放入 `~/.codex/skills/`。也可以直接克隆仓库：
 
 ```bash
 git clone https://github.com/KKK25843/wechat-mp-downloader-skill.git
