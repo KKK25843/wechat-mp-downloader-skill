@@ -16,6 +16,9 @@ on:
     paths:
       - "skills/wechat-mp-downloader/**"
       - ".github/workflows/compatibility.yml"
+  schedule:
+    - cron: "17 10 15 * *"
+      timezone: "Asia/Shanghai"
   workflow_dispatch:
 
 jobs:

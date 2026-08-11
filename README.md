@@ -19,6 +19,7 @@ account and date range, previewing or filtering titles, and saving Markdown with
 - 不索取 API 密钥，不导出或保存微信读书 Cookie。
 - 登录、验证码和加入书架确认由用户本人完成。
 - 离线测试覆盖 macOS、Windows 和 Linux 上的 Python 3.10 与 3.13。
+- 兼容性矩阵在代码变更时运行，并于每月 15 日定期复测。
 
 ```mermaid
 flowchart LR
@@ -114,6 +115,10 @@ OpenAI 没有隶属或背书关系。网页接口变更可能导致工作流失�
 
 问题和改进建议请提交 GitHub Issue。代码贡献见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，
 安全问题见 [`SECURITY.md`](SECURITY.md)。
+
+维护者每月检查一次跨平台兼容性；GitHub Actions 的定期任务只使用离线样本，不登录
+微信读书，也不接触用户 Cookie 或文章内容。公开仓库连续 60 天没有活动时，GitHub 可能
+自动停用定期工作流，恢复维护提交后应检查 Actions 是否仍启用。
 
 ## License
 
