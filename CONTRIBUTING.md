@@ -25,3 +25,11 @@ python -m py_compile skills/wechat-mp-downloader/scripts/*.py
 node --check skills/wechat-mp-downloader/scripts/prepare_reader.js
 node --check skills/wechat-mp-downloader/scripts/export_weread_batch.js
 ```
+
+## Maintenance Cadence
+
+- 兼容性工作流在相关代码变更、Pull Request、手动触发和每月 15 日定期运行。
+- 有效 Issue 尽量在 7 天内首次回应；安全报告按 `SECURITY.md` 私下处理。
+- 定期测试只使用仓库内离线样本，不应加入真实账号、Cookie、验证码或下载文章。
+- 公共仓库连续 60 天无活动时，GitHub 可能自动停用定期工作流；恢复维护后请检查
+  Actions 设置并手动触发一次兼容性测试。
