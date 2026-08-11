@@ -4,7 +4,9 @@ updates:
     directory: /skills/wechat-mp-downloader
     schedule:
       interval: weekly
-    open-pull-requests-limit: 3
+    # The project already accepts the latest compatible 4.x release. Keep
+    # security updates enabled without repeatedly raising the minimum version.
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule:
