@@ -1,0 +1,25 @@
+name: Feature request
+description: 提议不绕过平台限制的改进
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: 当前什么工作流没有解决？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Privacy and platform boundaries
+      description: 说明方案如何避免导出 Cookie、自动验证或高频请求。
+    validations:
+      required: true

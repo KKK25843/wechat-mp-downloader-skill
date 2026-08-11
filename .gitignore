@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+outputs/
+*_assets/
+download-state.json
+batch-report.json
+微信公众号批量清单_*.json
+generated-*.js

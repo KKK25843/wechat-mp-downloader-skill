@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信公众号 Markdown 下载"
+  short_description: "单个或批量下载公众号文章为 Markdown 并本地化图片"
+  default_prompt: "使用 $wechat-mp-downloader 下载一个或多个公众号在指定日期范围内的文章为 Markdown，并保存正文图片。"
