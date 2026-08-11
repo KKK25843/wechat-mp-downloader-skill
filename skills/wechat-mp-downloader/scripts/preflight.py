@@ -19,6 +19,18 @@ MIN_PYTHON = (3, 10)
 NETWORK_URLS = ("https://weread.qq.com/", "https://mp.weixin.qq.com/")
 
 
+def configure_stdio() -> None:
+    """Keep Chinese diagnostics printable on legacy Windows consoles."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if not callable(reconfigure):
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError):
+            pass
+
+
 def nearest_existing(path: Path) -> Path:
     current = path.expanduser().resolve()
     while not current.exists() and current != current.parent:
@@ -109,6 +121,7 @@ def print_text(report: dict[str, Any]) -> None:
 
 
 def main() -> int:
+    configure_stdio()
     parser = argparse.ArgumentParser(description="检查公众号 Markdown 下载 Skill 的本机运行条件")
     parser.add_argument("--output", type=Path, default=Path.cwd() / "outputs" / "wechat_mp_downloads")
     parser.add_argument("--network", action="store_true", help="同时检查微信读书与公众号域名连通性")

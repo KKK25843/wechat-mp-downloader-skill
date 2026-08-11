@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -95,6 +98,24 @@ class SkillSelfTest(unittest.TestCase):
             report = preflight.run(Path(directory) / "nested" / "output", False, 3)
         self.assertTrue(report["python"]["ok"])
         self.assertTrue(report["output"]["ok"])
+
+    def test_preflight_cli_handles_legacy_console_encoding(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            environment = dict(os.environ)
+            environment["PYTHONIOENCODING"] = "cp1252"
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPT_DIR / "preflight.py"),
+                    "--output",
+                    str(Path(directory) / "output"),
+                ],
+                env=environment,
+                capture_output=True,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", errors="replace"))
+        self.assertIn("输出目录基路径".encode(), result.stdout)
 
     def test_network_permission_is_fatal(self) -> None:
         denied = downloader.urllib.error.URLError(PermissionError(1, "Operation not permitted"))
